@@ -66,10 +66,4 @@ python bot.py
 MIT License
 ```
 
-**Crie `requirements.txt`:**
-```
-selenium==4.15.2
-schedule==1.2.0
-webdriver-manager==4.0.1# Microsoft-Rewards-Bot
-# Microsoft-Rewards-Bot
 
