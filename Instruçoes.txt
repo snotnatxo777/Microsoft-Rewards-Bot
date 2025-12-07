@@ -1,0 +1,161 @@
+📋 GUIA DE INSTALAÇÃO - VERSÃO MULTI-CONTAS:
+
+1️⃣ PREPARAR A ESTRUTURA DE PASTAS:
+   
+   /mnt/pool/apps/ms-rewards-bot/
+   ├── bot.py
+   ├── Dockerfile
+   ├── requirements.txt
+   ├── docker-compose.yml
+   ├── config/
+   │   └── contas.json
+   └── logs/
+
+2️⃣ CRIAR O ARQUIVO contas.json:
+   
+   Crie a pasta config e o arquivo contas.json dentro dela:
+   
+   mkdir -p config
+   nano config/contas.json
+   
+   Cole o conteúdo (exemplo com 3 contas):
+   
+   {
+     "contas": [
+       {
+         "nome": "Conta Principal",
+         "email": "seuemail1@outlook.com",
+         "senha": "suasenha1",
+         "ativa": true
+       },
+       {
+         "nome": "Conta Secundária", 
+         "email": "seuemail2@hotmail.com",
+         "senha": "suasenha2",
+         "ativa": true
+       },
+       {
+         "nome": "Conta Trabalho",
+         "email": "seuemail3@outlook.com",
+         "senha": "suasenha3",
+         "ativa": true
+       }
+     ]
+   }
+
+3️⃣ INSTALAR VIA SSH:
+   
+   ssh root@seu-truenas-ip
+   cd /mnt/pool/apps/ms-rewards-bot/
+   docker-compose up -d --build
+   docker-compose logs -f
+
+4️⃣ ADICIONAR MAIS CONTAS:
+   
+   # Edite o arquivo contas.json
+   nano config/contas.json
+   
+   # Adicione mais contas no array:
+   {
+     "contas": [
+       ... contas existentes ...,
+       {
+         "nome": "Nova Conta 4",
+         "email": "email4@outlook.com",
+         "senha": "senha4",
+         "ativa": true
+       },
+       {
+         "nome": "Nova Conta 5",
+         "email": "email5@outlook.com",
+         "senha": "senha5",
+         "ativa": true
+       }
+     ]
+   }
+   
+   # Reinicie o container
+   docker-compose restart
+
+5️⃣ DESATIVAR CONTAS TEMPORARIAMENTE:
+   
+   Para desativar uma conta sem removê-la, mude "ativa" para false:
+   
+   {
+     "nome": "Conta em Manutenção",
+     "email": "email@outlook.com",
+     "senha": "senha",
+     "ativa": false  ← Esta conta será pulada
+   }
+
+6️⃣ GERENCIAR O BOT:
+
+   # Ver logs de todas as contas
+   docker-compose logs -f
+   
+   # Ver apenas últimas 100 linhas
+   docker-compose logs --tail=100
+   
+   # Reiniciar após adicionar contas
+   docker-compose restart
+   
+   # Parar completamente
+   docker-compose down
+   
+   # Reconstruir após mudanças no código
+   docker-compose up -d --build
+
+📊 COMPORTAMENTO DO BOT:
+
+   - Processa cada conta SEQUENCIALMENTE (uma de cada vez)
+   - Aguarda 2 minutos entre cada conta
+   - Executa 2x por dia: 9h e 21h
+   - Gera logs detalhados por conta
+   - Continua mesmo se uma conta falhar
+
+⏱️ TEMPO ESTIMADO POR EXECUÇÃO:
+
+   - 1 conta: ~8-10 minutos
+   - 3 contas: ~30 minutos (com intervalos)
+   - 5 contas: ~50 minutos
+   - 10 contas: ~100 minutos
+
+🔒 SEGURANÇA:
+
+   - Arquivo contas.json contém senhas em texto plano
+   - Mantenha permissões restritas: chmod 600 config/contas.json
+   - Nunca compartilhe este arquivo
+   - Faça backup em local seguro
+
+💡 DICAS:
+
+   - Use nomes descritivos para cada conta
+   - Teste com 1 conta primeiro
+   - Monitore os logs na primeira execução
+   - Configure alertas para falhas (opcional)
+   - Considere usar senhas de app se tiver 2FA
+
+🎯 EXEMPLO DE LOG:
+
+   ================================================================================
+   🎯 INICIANDO ROTINA PARA 3 CONTA(S)
+   ================================================================================
+   
+   📧 Processando: Conta Principal (email1@outlook.com)
+   [Conta Principal] ✅ Login realizado com sucesso
+   [Conta Principal] ✅ Atividades diárias processadas
+   [Conta Principal] ✅ Buscas desktop concluídas: 34/34
+   [Conta Principal] ✅ Buscas mobile concluídas: 24/24
+   
+   ⏳ Aguardando 2 minutos antes da próxima conta...
+   
+   📧 Processando: Conta Secundária (email2@hotmail.com)
+   ...
+
+⚠️ AVISOS:
+
+   - Verifique se tem espaço em disco (logs crescem)
+   - Use senhas de aplicativo para contas com 2FA
+   - O Microsoft pode detectar automação - use com cautela
+   - Recomendado: máximo 5-10 contas por servidor
+   - Teste em horários diferentes se tiver problemas

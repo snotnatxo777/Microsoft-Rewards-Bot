@@ -1,0 +1,20 @@
+{
+  "contas": [
+    {
+      "nome": "Conta Primaria",
+      "email": "conta1@gmail.com",
+      "senha": "senha",
+      "ativa": true,
+      "headless": false,
+      "primeira_vez": true
+    },
+    {
+      "nome": "Conta Secundária",
+      "email": "conta2@gmail.com",
+      "senha": "senha",
+      "ativa": true,
+      "headless": false,
+      "primeira_vez": true
+    }
+  ]
+}

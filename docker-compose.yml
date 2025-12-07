@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  ms-rewards-bot:
+    build: .
+    container_name: ms-rewards-bot
+    restart: unless-stopped
+    environment:
+      - TZ=America/Sao_Paulo
+    volumes:
+      - ./logs:/app/logs
+      - ./config:/app/config
+    mem_limit: 1g
+    cpus: 1.0
